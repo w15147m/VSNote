@@ -115,15 +115,15 @@ async function boot() {
 			}
 		},
 		windowIndicator: {
-			label: folderParam ? decodeURIComponent(folderParam.split('/').pop() || 'SideX') : 'SideX',
-			tooltip: 'SideX — Tauri Code Editor',
+			label: folderParam ? decodeURIComponent(folderParam.split('/').pop() || 'VSNote') : 'VSNote',
+			tooltip: 'VSNote — Tauri Code Editor',
 			command: undefined
 		},
 		productConfiguration: {
-			nameShort: 'SideX',
-			nameLong: 'SideX',
-			applicationName: 'sidex',
-			dataFolderName: '.sidex',
+			nameShort: 'VSNote',
+			nameLong: 'VSNote',
+			applicationName: 'vsnote',
+			dataFolderName: '.vsnote',
 			version: '1.110.0',
 			linkProtectionTrustedDomains: ['https://github.com', 'https://*.github.com', 'https://*.githubusercontent.com']
 		},

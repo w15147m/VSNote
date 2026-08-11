@@ -25,6 +25,7 @@
     "paths": {
       "vs/*": ["vs/*"]
     },
+    "jsx": "react-jsx",
     "types": ["vite/client", "@webgpu/types", "trusted-types"]
   },
   "include": ["src/**/*"],

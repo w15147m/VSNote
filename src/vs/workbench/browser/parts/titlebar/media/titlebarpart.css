@@ -15,7 +15,7 @@
 }
 
 /* Root Container */
-.monaco-workbench .part.titlebar > .titlebar-container {
+.monaco-workbench .part.titlebar>.titlebar-container {
 	box-sizing: border-box;
 	overflow: hidden;
 	flex-shrink: 1;
@@ -30,31 +30,31 @@
 }
 
 /* Account for zooming */
-.monaco-workbench .part.titlebar > .titlebar-container.counter-zoom {
+.monaco-workbench .part.titlebar>.titlebar-container.counter-zoom {
 	zoom: calc(1.0 / var(--zoom-factor));
 }
 
 /* Platform specific root element */
-.monaco-workbench.mac .part.titlebar > .titlebar-container {
+.monaco-workbench.mac .part.titlebar>.titlebar-container {
 	line-height: 22px;
 }
 
-.monaco-workbench.web .part.titlebar > .titlebar-container,
-.monaco-workbench.windows .part.titlebar > .titlebar-container,
-.monaco-workbench.linux .part.titlebar > .titlebar-container {
+.monaco-workbench.web .part.titlebar>.titlebar-container,
+.monaco-workbench.windows .part.titlebar>.titlebar-container,
+.monaco-workbench.linux .part.titlebar>.titlebar-container {
 	line-height: 22px;
 	justify-content: left;
 }
 
 .monaco-workbench.web.safari .part.titlebar,
-.monaco-workbench.web.safari .part.titlebar > .titlebar-container {
+.monaco-workbench.web.safari .part.titlebar>.titlebar-container {
 	/* Must be scoped to safari due to #148851 */
 	/* Is required in safari due to #149476 */
 	overflow: visible;
 }
 
 /* Draggable region */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-drag-region {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-drag-region {
 	top: 0;
 	left: 0;
 	display: block;
@@ -64,22 +64,22 @@
 	-webkit-app-region: drag;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left,
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center,
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left,
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center,
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right {
 	display: flex;
 	height: 100%;
 	align-items: center;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container.has-center > .titlebar-left {
+.monaco-workbench .part.titlebar>.titlebar-container.has-center>.titlebar-left {
 	order: 0;
 	width: 20%;
 	flex-grow: 2;
 	justify-content: flex-start;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container.has-center > .titlebar-center {
+.monaco-workbench .part.titlebar>.titlebar-container.has-center>.titlebar-center {
 	order: 1;
 	width: 60%;
 	max-width: fit-content;
@@ -89,7 +89,7 @@
 	justify-content: center;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container.has-center > .titlebar-right {
+.monaco-workbench .part.titlebar>.titlebar-container.has-center>.titlebar-right {
 	order: 2;
 	width: 20%;
 	min-width: min-content;
@@ -97,22 +97,23 @@
 	justify-content: flex-end;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container:not(.has-center) > .titlebar-left {
+.monaco-workbench .part.titlebar>.titlebar-container:not(.has-center)>.titlebar-left {
 	flex: 1 1 0%;
 	min-width: 0;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container:not(.has-center) > .titlebar-center {
+.monaco-workbench .part.titlebar>.titlebar-container:not(.has-center)>.titlebar-center {
 	display: none;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container:not(.has-center) > .titlebar-right {
+.monaco-workbench .part.titlebar>.titlebar-container:not(.has-center)>.titlebar-right {
 	flex: 0 0 auto;
-	padding-left: 16px; /* ensure there is some space between title and controls */
+	padding-left: 16px;
+	/* ensure there is some space between title and controls */
 }
 
 /* Window title text */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title {
 	flex: 0 1 auto;
 	font-size: 12px;
 	overflow: hidden;
@@ -122,50 +123,50 @@
 	margin-right: auto;
 }
 
-.monaco-workbench.web .part.titlebar > .titlebar-container > .titlebar-center > .window-title,
-.monaco-workbench.windows .part.titlebar > .titlebar-container > .titlebar-center > .window-title,
-.monaco-workbench.linux .part.titlebar > .titlebar-container > .titlebar-center > .window-title {
+.monaco-workbench.web .part.titlebar>.titlebar-container>.titlebar-center>.window-title,
+.monaco-workbench.windows .part.titlebar>.titlebar-container>.titlebar-center>.window-title,
+.monaco-workbench.linux .part.titlebar>.titlebar-container>.titlebar-center>.window-title {
 	cursor: default;
 }
 
-.monaco-workbench.linux .part.titlebar > .titlebar-container > .titlebar-center > .window-title {
+.monaco-workbench.linux .part.titlebar>.titlebar-container>.titlebar-center>.window-title {
 	font-size: inherit;
 	/* see #55435 */
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container .monaco-toolbar .actions-container {
+.monaco-workbench .part.titlebar>.titlebar-container .monaco-toolbar .actions-container {
 	gap: 4px;
 }
 
 /* Window Title Menu */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center {
 	z-index: 2500;
 	-webkit-app-region: no-drag;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center.hide {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center.hide {
 	visibility: hidden;
 }
 
-.monaco-workbench .part.titlebar.inactive > * {
+.monaco-workbench .part.titlebar.inactive>* {
 	opacity: 0.6;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item > .action-label,
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.monaco-dropdown-with-primary .action-label {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center>.monaco-toolbar>.monaco-action-bar>.actions-container>.action-item>.action-label,
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center>.monaco-toolbar>.monaco-action-bar>.actions-container>.action-item.monaco-dropdown-with-primary .action-label {
 	color: var(--vscode-titleBar-activeForeground);
 }
 
-.monaco-workbench .part.titlebar.inactive > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item > .action-label,
-.monaco-workbench .part.titlebar.inactive > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.monaco-dropdown-with-primary .action-label {
+.monaco-workbench .part.titlebar.inactive>.titlebar-container>.titlebar-center>.window-title>.command-center>.monaco-toolbar>.monaco-action-bar>.actions-container>.action-item>.action-label,
+.monaco-workbench .part.titlebar.inactive>.titlebar-container>.titlebar-center>.window-title>.command-center>.monaco-toolbar>.monaco-action-bar>.actions-container>.action-item.monaco-dropdown-with-primary .action-label {
 	color: var(--vscode-titleBar-inactiveForeground);
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item > .action-label {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center>.monaco-toolbar>.monaco-action-bar>.actions-container>.action-item>.action-label {
 	color: inherit;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center {
 	display: flex;
 	align-items: stretch;
 	color: var(--vscode-commandCenter-foreground);
@@ -179,7 +180,7 @@
 	max-width: 600px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center .action-item.command-center-quick-pick {
 	display: flex;
 	justify-content: start;
 	overflow: hidden;
@@ -187,18 +188,18 @@
 	max-width: 600px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-icon {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-icon {
 	font-size: 14px;
 	opacity: .6;
 	margin: auto 3px;
 	color: var(--vscode-commandCenter-foreground);
 }
 
-.monaco-workbench .part.titlebar.inactive > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-icon {
+.monaco-workbench .part.titlebar.inactive>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-icon {
 	color: var(--vscode-titleBar-inactiveForeground);
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-label {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-label {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	opacity: .6;
@@ -206,51 +207,52 @@
 }
 
 /* Compact mode: centered label with icon */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick.compact-mode {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center .action-item.command-center-quick-pick.compact-mode {
 	justify-content: center;
 	padding-left: 8px;
 	padding-right: 8px;
 	flex: 1;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:has(.compact-mode) > .monaco-toolbar > .monaco-action-bar > .actions-container {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center:has(.compact-mode)>.monaco-toolbar>.monaco-action-bar>.actions-container {
 	margin: 0;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:has(.compact-mode) > .monaco-toolbar {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center:has(.compact-mode)>.monaco-toolbar {
 	flex: 1;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:has(.compact-mode) > .monaco-toolbar > .monaco-action-bar {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center:has(.compact-mode)>.monaco-toolbar>.monaco-action-bar {
 	width: 100%;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center.multiple {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center.multiple {
 	justify-content: flex-start;
 	padding: 0 12px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center.multiple.active .action-label {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center.multiple.active .action-label {
 	background-color: inherit;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:only-child {
-	margin-left: 0; /* no margin if there is only the command center, without nav buttons */
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center:only-child {
+	margin-left: 0;
+	/* no margin if there is only the command center, without nav buttons */
 }
 
-.monaco-workbench .part.titlebar.inactive > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center {
+.monaco-workbench .part.titlebar.inactive>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center {
 	color: var(--vscode-titleBar-inactiveForeground);
 	border-color: var(--vscode-commandCenter-inactiveBorder) !important;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:HOVER {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-center>.window-title>.command-center .action-item.command-center-center:HOVER {
 	color: var(--vscode-commandCenter-activeForeground);
 	background-color: var(--vscode-commandCenter-activeBackground);
 	border-color: var(--vscode-commandCenter-activeBorder);
 }
 
 /* Menubar */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .menubar {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left>.menubar {
 	/* move menubar above drag region as negative z-index on drag region cause greyscale AA */
 	z-index: 2500;
 	min-width: 36px;
@@ -258,18 +260,19 @@
 	order: 2;
 }
 
-.monaco-workbench.web .part.titlebar > .titlebar-container > .titlebar-left > .menubar {
+.monaco-workbench.web .part.titlebar>.titlebar-container>.titlebar-left>.menubar {
 	margin-left: 4px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container.counter-zoom .menubar .menubar-menu-button > .menubar-menu-items-holder.monaco-menu-container,
-.monaco-workbench .part.titlebar > .titlebar-container.counter-zoom .monaco-toolbar .dropdown-action-container {
-	zoom: var(--zoom-factor); /* helps to position the menu properly when counter zooming */
+.monaco-workbench .part.titlebar>.titlebar-container.counter-zoom .menubar .menubar-menu-button>.menubar-menu-items-holder.monaco-menu-container,
+.monaco-workbench .part.titlebar>.titlebar-container.counter-zoom .monaco-toolbar .dropdown-action-container {
+	zoom: var(--zoom-factor);
+	/* helps to position the menu properly when counter zooming */
 }
 
 /* Resizer */
-.monaco-workbench.windows .part.titlebar > .titlebar-container > .resizer,
-.monaco-workbench.linux .part.titlebar > .titlebar-container > .resizer {
+.monaco-workbench.windows .part.titlebar>.titlebar-container>.resizer,
+.monaco-workbench.linux .part.titlebar>.titlebar-container>.resizer {
 	-webkit-app-region: no-drag;
 	position: absolute;
 	top: 0;
@@ -277,13 +280,14 @@
 	height: 4px;
 }
 
-.monaco-workbench.windows.fullscreen .part.titlebar > .titlebar-container > .resizer,
-.monaco-workbench.linux.fullscreen .part.titlebar > .titlebar-container > .resizer {
+.monaco-workbench.windows.fullscreen .part.titlebar>.titlebar-container>.resizer,
+.monaco-workbench.linux.fullscreen .part.titlebar>.titlebar-container>.resizer {
 	display: none;
 }
 
 /* App Icon */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left>.window-appicon {
+	padding-left: 20px;
 	width: 35px;
 	height: 100%;
 	position: relative;
@@ -292,19 +296,20 @@
 	order: 1;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:not(.codicon) {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left>.window-appicon:not(.codicon) {
 	background-image: url('./vsnote_icon.png');
-	background-size: 20px;
+	background-size: 55px;
+	/* scaled up drastically to bypass transparent padding in the image */
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-color: transparent;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon.codicon {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left>.window-appicon.codicon {
 	line-height: 30px;
 }
 
-.monaco-workbench.fullscreen .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon {
+.monaco-workbench.fullscreen .part.titlebar>.titlebar-container>.titlebar-left>.window-appicon {
 	display: flex;
 }
 
@@ -382,7 +387,7 @@
 }
 
 /* Window Control Icons */
-.monaco-workbench .part.titlebar .window-controls-container > .window-icon {
+.monaco-workbench .part.titlebar .window-controls-container>.window-icon {
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -393,24 +398,24 @@
 	-webkit-app-region: no-drag;
 }
 
-.monaco-workbench .part.titlebar.inactive .window-controls-container > .window-icon {
+.monaco-workbench .part.titlebar.inactive .window-controls-container>.window-icon {
 	color: var(--vscode-titleBar-inactiveForeground);
 }
 
-.monaco-workbench .part.titlebar .window-controls-container > .window-icon::before {
+.monaco-workbench .part.titlebar .window-controls-container>.window-icon::before {
 	height: 16px;
 	line-height: 16px;
 }
 
-.monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover {
+.monaco-workbench .part.titlebar .window-controls-container>.window-icon:hover {
 	background-color: rgba(255, 255, 255, 0.1);
 }
 
-.monaco-workbench .part.titlebar.light .window-controls-container > .window-icon:hover {
+.monaco-workbench .part.titlebar.light .window-controls-container>.window-icon:hover {
 	background-color: rgba(0, 0, 0, 0.1);
 }
 
-.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-close:hover {
+.monaco-workbench .part.titlebar .window-controls-container>.window-icon.window-close:hover {
 	background-color: rgba(232, 17, 35, 0.9);
 }
 
@@ -419,7 +424,7 @@
 }
 
 /* Center-Adjacent Toolbar (e.g., update indicator) */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .center-adjacent-toolbar-container {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.center-adjacent-toolbar-container {
 	z-index: 2500;
 	-webkit-app-region: no-drag;
 	margin-right: auto;
@@ -427,12 +432,12 @@
 	overflow: hidden;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .center-adjacent-toolbar-container.has-no-actions {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.center-adjacent-toolbar-container.has-no-actions {
 	display: none;
 }
 
 /* Action Tool Bar Controls */
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container {
 	display: none;
 	padding-right: 4px;
 	flex-grow: 0;
@@ -444,38 +449,38 @@
 	height: 100%;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container {
 	margin-left: auto;
 }
 
-.monaco-workbench.mac:not(.web) .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container {
+.monaco-workbench.mac:not(.web) .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container {
 	right: 8px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container:not(.has-no-actions) {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container:not(.has-no-actions) {
 	display: flex;
 	justify-content: center;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .codicon {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .codicon {
 	color: inherit;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .action-item {
 	display: flex;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .badge {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .badge {
 	margin-left: 8px;
 	display: flex;
 	align-items: center;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item.icon .badge {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .action-item.icon .badge {
 	margin-left: 0px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .badge .badge-content {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .badge .badge-content {
 	padding: 3px 5px;
 	border-radius: 11px;
 	font-size: 9px;
@@ -489,7 +494,7 @@
 	position: relative;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item.icon .badge.compact {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .action-item.icon .badge.compact {
 	position: absolute;
 	top: 0;
 	bottom: 0;
@@ -501,13 +506,13 @@
 	z-index: 2;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item.icon .badge.compact .badge-content::before {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .action-item.icon .badge.compact .badge-content::before {
 	mask-size: 12px;
 	-webkit-mask-size: 12px;
 	top: 2px;
 }
 
-.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item.icon .badge.compact .badge-content {
+.monaco-workbench .part.titlebar>.titlebar-container>.titlebar-right>.action-toolbar-container .monaco-action-bar .action-item.icon .badge.compact .badge-content {
 	position: absolute;
 	top: 10px;
 	right: 0px;

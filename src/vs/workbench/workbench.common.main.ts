@@ -190,8 +190,6 @@ import './contrib/preferences/browser/preferences.contribution.js';
 import './contrib/preferences/browser/keybindingsEditorContribution.js';
 import './contrib/preferences/browser/preferencesSearch.js';
 
-// Testing
-import './contrib/testing/browser/testing.contribution.js';
 
 // Logs
 import './contrib/logs/common/logs.contribution.js';
@@ -221,16 +219,7 @@ import './contrib/sash/browser/sash.contribution.js';
 import './contrib/scm/browser/scm.contribution.js';
 import './contrib/scm/browser/git.contribution.js';
 
-// Remote Explorer
-import './contrib/remote/browser/remote.contribution.js';
 
-// Debug
-import './contrib/debug/browser/debug.contribution.js';
-import './contrib/debug/browser/debugEditorContribution.js';
-import './contrib/debug/browser/breakpointEditorContribution.js';
-import './contrib/debug/browser/callStackEditorContribution.js';
-import './contrib/debug/browser/repl.js';
-import './contrib/debug/browser/debugViewlet.js';
 
 // Markers
 import './contrib/markers/browser/markers.contribution.js';
@@ -256,14 +245,6 @@ import './contrib/extensions/browser/extensionsViewlet.js';
 import './contrib/output/browser/output.contribution.js';
 import './contrib/output/browser/outputView.js';
 
-// Terminal
-import './contrib/terminal/terminal.all.js';
-
-// External terminal
-import './contrib/externalTerminal/browser/externalTerminal.contribution.js';
-
-// Tasks
-import './contrib/tasks/browser/task.contribution.js';
 
 // Markdown
 import './contrib/markdown/browser/markdown.contribution.js';

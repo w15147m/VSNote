@@ -134,7 +134,10 @@ async function boot() {
 		configurationDefaults: {
 			'workbench.startupEditor': 'welcomePage',
 			'workbench.enableExperiments': false,
-			'workbench.iconTheme': 'vs-seti',
+			'workbench.iconTheme': 'vscode-icons',
+			'vsicons.associations.files': [
+				{ 'icon': 'image', 'extensions': ['excalidraw'], 'format': 'svg' }
+			],
 			'workbench.colorTheme': 'Dark Modern',
 			'editor.experimentalGpuAcceleration': 'auto',
 			'workbench.productIconTheme': 'Default',

@@ -79,15 +79,15 @@ import { ActivityBarPosition } from '../../../services/layout/browser/layoutServ
 
 export type IOpenRecentAction = IAction & { uri: URI; remoteAuthority?: string };
 
-// MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
-// 	submenu: MenuId.MenubarFileMenu,
-// 	title: {
-// 		value: 'File',
-// 		original: 'File',
-// 		mnemonicTitle: localize({ key: 'mFile', comment: ['&& denotes a mnemonic'] }, '&&File')
-// 	},
-// 	order: 1
-// });
+MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
+	submenu: MenuId.MenubarFileMenu,
+	title: {
+		value: 'File',
+		original: 'File',
+		mnemonicTitle: localize({ key: 'mFile', comment: ['&& denotes a mnemonic'] }, '&&File')
+	},
+	order: 1
+});
 
 // MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 // 	submenu: MenuId.MenubarEditMenu,
@@ -255,7 +255,12 @@ export abstract class MenubarControl extends Disposable {
 		this.menus = {};
 		this.topLevelTitles = {};
 
-		const [, mainMenuActions] = this.mainMenu.getActions()[0];
+		const menuActions = this.mainMenu.getActions();
+		if (menuActions.length === 0) {
+			return;
+		}
+
+		const [, mainMenuActions] = menuActions[0];
 		for (const mainMenuAction of mainMenuActions) {
 			if (mainMenuAction instanceof SubmenuItemAction && typeof mainMenuAction.item.title !== 'string') {
 				this.menus[mainMenuAction.item.title.original] = this.mainMenuDisposables.add(

@@ -511,11 +511,11 @@ class NewWindowAction extends Action2 {
 					: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.KeyN,
 				secondary: isWeb ? [KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.KeyN] : undefined
 			},
-			menu: {
-				id: MenuId.MenubarFileMenu,
-				group: '1_new',
-				order: 3
-			}
+			// menu: {
+			// 	id: MenuId.MenubarFileMenu,
+			// 	group: '1_new',
+			// 	order: 3
+			// }
 		});
 	}
 

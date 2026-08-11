@@ -27,7 +27,7 @@ class ExcalidrawEditorContribution implements IWorkbenchContribution {
 				id: ExcalidrawEditorInput.ID,
 				label: 'Excalidraw Editor',
 				detail: 'Native Excalidraw Whiteboard',
-				priority: RegisteredEditorPriority.default
+				priority: RegisteredEditorPriority.exclusive
 			},
 			{
 				singlePerResource: true,

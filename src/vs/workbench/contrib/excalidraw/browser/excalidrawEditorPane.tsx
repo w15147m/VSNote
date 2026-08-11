@@ -1,6 +1,7 @@
 import { EditorPane } from 'vs/workbench/browser/parts/editor/editorPane';
 import { ITelemetryService } from 'vs/platform/telemetry/common/telemetry';
 import { IThemeService } from 'vs/platform/theme/common/themeService';
+import { isDark } from 'vs/platform/theme/common/theme';
 import { IStorageService } from 'vs/platform/storage/common/storage';
 import { IEditorGroup } from 'vs/workbench/services/editor/common/editorGroupsService';
 import { EditorInput } from 'vs/workbench/common/editor/editorInput';
@@ -62,11 +63,26 @@ export class ExcalidrawEditorPane extends EditorPane {
 				this.fileService.writeFile(input.resource, VSBuffer.fromString(data));
 			};
 
-			this.reactRoot?.render(
-				<div style={{ width: '100%', height: '100%' }}>
-					<Excalidraw initialData={initialData} onChange={onChange} />
-				</div>
-			);
+			const ExcalidrawWrapper = () => {
+				const [theme, setTheme] = React.useState<'light' | 'dark'>(
+					isDark(this.themeService.getColorTheme().type) ? 'dark' : 'light'
+				);
+
+				React.useEffect(() => {
+					const disposable = this.themeService.onDidColorThemeChange(e => {
+						setTheme(isDark(e.type) ? 'dark' : 'light');
+					});
+					return () => disposable.dispose();
+				}, []);
+
+				return (
+					<div style={{ width: '100%', height: '100%' }}>
+						<Excalidraw initialData={initialData} onChange={onChange} theme={theme} name={input.getName()} UIOptions={{ canvasActions: { changeViewBackgroundColor: true, saveToActiveFile: false, loadScene: false, export: false, toggleTheme: false } }} />
+					</div>
+				);
+			};
+
+			this.reactRoot?.render(<ExcalidrawWrapper />);
 		}
 	}
 

@@ -22,6 +22,9 @@ function quietMissingSourceMaps() {
 
 export default defineConfig({
   clearScreen: false,
+  define: {
+    'process.env.IS_PREACT': 'false',
+  },
   assetsInclude: ['**/*.wasm', '**/*.json', '**/*.tmLanguage.json'],
   publicDir: 'public',
   plugins: [nlsPlugin(), quietMissingSourceMaps()],

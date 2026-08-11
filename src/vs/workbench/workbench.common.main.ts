@@ -206,8 +206,8 @@ import './contrib/files/browser/files.contribution.js';
 import './contrib/bulkEdit/browser/bulkEditService.js';
 
 // Search
-import './contrib/search/browser/search.contribution.js';
-import './contrib/search/browser/searchView.js';
+// import './contrib/search/browser/search.contribution.js';
+// import './contrib/search/browser/searchView.js';
 
 // Search Editor
 import './contrib/searchEditor/browser/searchEditor.contribution.js';

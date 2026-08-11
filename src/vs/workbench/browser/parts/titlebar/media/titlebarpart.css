@@ -293,9 +293,11 @@
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:not(.codicon) {
-	-webkit-mask: url('../../../media/code-icon.svg') no-repeat center center / 20px;
-	mask: url('../../../media/code-icon.svg') no-repeat center center / 20px;
-	background-color: var(--vscode-titleBar-activeForeground);
+	background-image: url('./vsnote_icon.png');
+	background-size: 20px;
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-color: transparent;
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon.codicon {

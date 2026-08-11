@@ -99,15 +99,15 @@ MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 // 	order: 2
 // });
 
-MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
-	submenu: MenuId.MenubarSelectionMenu,
-	title: {
-		value: 'Selection',
-		original: 'Selection',
-		mnemonicTitle: localize({ key: 'mSelection', comment: ['&& denotes a mnemonic'] }, '&&Selection')
-	},
-	order: 3
-});
+// MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
+// 	submenu: MenuId.MenubarSelectionMenu,
+// 	title: {
+// 		value: 'Selection',
+// 		original: 'Selection',
+// 		mnemonicTitle: localize({ key: 'mSelection', comment: ['&& denotes a mnemonic'] }, '&&Selection')
+// 	},
+// 	order: 3
+// });
 
 // MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 // 	submenu: MenuId.MenubarViewMenu,

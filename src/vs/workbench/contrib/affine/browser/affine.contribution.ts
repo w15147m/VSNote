@@ -21,29 +21,31 @@ class AffineEditorContribution implements IWorkbenchContribution {
 		@IEditorResolverService editorResolverService: IEditorResolverService,
 		@IInstantiationService instantiationService: IInstantiationService
 	) {
-		editorResolverService.registerEditor(
-			'*.md, *.affine',
-			{
-				id: AffineEditorInput.ID,
-				label: 'AFFiNE Note Editor',
-				detail: 'AFFiNE Block-Based Rich Note Editor',
-				priority: RegisteredEditorPriority.exclusive
-			},
-			{
-				singlePerResource: true,
-				canSupportResource: resource => {
-					const ext = extname(resource).toLowerCase();
-					return ext === '.md' || ext === '.affine';
-				}
-			},
-			{
-				createEditorInput: ({ resource }) => {
-					return {
-						editor: instantiationService.createInstance(AffineEditorInput, resource)
-					};
-				}
+		const options = {
+			id: AffineEditorInput.ID,
+			label: 'AFFiNE Note Editor',
+			detail: 'AFFiNE Block-Based Rich Note Editor',
+			priority: RegisteredEditorPriority.exclusive
+		};
+
+		const info = {
+			singlePerResource: true,
+			canSupportResource: (resource: any) => {
+				const ext = extname(resource).toLowerCase();
+				return ext === '.md' || ext === '.affine';
 			}
-		);
+		};
+
+		const factory = {
+			createEditorInput: ({ resource }: any) => {
+				return {
+					editor: instantiationService.createInstance(AffineEditorInput, resource)
+				};
+			}
+		};
+
+		editorResolverService.registerEditor('*.md', options, info, factory);
+		editorResolverService.registerEditor('*.affine', options, info, factory);
 	}
 }
 

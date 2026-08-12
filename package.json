@@ -20,6 +20,8 @@
     "rust:fmt:fix": "cd src-tauri && cargo fmt --all"
   },
   "dependencies": {
+    "@blocksuite/presets": "^0.19.5",
+    "@blocksuite/store": "^0.22.4",
     "@excalidraw/excalidraw": "^0.17.6",
     "@microsoft/1ds-core-js": "^4.3.11",
     "@microsoft/1ds-post-js": "^4.3.11",

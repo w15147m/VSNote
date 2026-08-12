@@ -233,6 +233,7 @@ import './contrib/url/browser/url.contribution.js';
 // Webview
 import './contrib/searchEditor/browser/searchEditor.contribution.js';
 import './contrib/excalidraw/browser/excalidraw.contribution.js';
+import './contrib/affine/browser/affine.contribution.js';
 
 import './contrib/webviewPanel/browser/webviewPanel.contribution.js';
 import './contrib/webviewView/browser/webviewView.contribution.js';

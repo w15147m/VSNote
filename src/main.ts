@@ -85,7 +85,19 @@ async function boot() {
 	}
 
 	const urlParams = new URLSearchParams(window.location.search);
-	const folderParam = urlParams.get('folder');
+	let folderParam = urlParams.get('folder');
+	const emptyWindowParam = urlParams.get('emptyWindow');
+
+	if (!folderParam && !emptyWindowParam) {
+		const lastFolder = localStorage.getItem('sidex_last_folder');
+		if (lastFolder) {
+			folderParam = lastFolder;
+			urlParams.set('folder', lastFolder);
+			window.history.replaceState({}, '', `${window.location.pathname}?${urlParams.toString()}`);
+		}
+	} else if (folderParam) {
+		localStorage.setItem('sidex_last_folder', folderParam);
+	}
 
 	let workspace: any = undefined;
 	if (folderParam) {
@@ -213,6 +225,13 @@ async function boot() {
 		create(workbenchContainer, options);
 	} else {
 		create(document.body, options);
+	}
+
+	// Remove loader now that UI is created
+	const loader = document.getElementById('sidex-loader');
+	if (loader) {
+		loader.style.opacity = '0';
+		setTimeout(() => loader.remove(), 300);
 	}
 
 	setupTauriExternalOpener();
@@ -435,6 +454,11 @@ function setupMenuActions() {
 			commandId === 'workbench.action.files.openFolderViaWorkspace'
 		) {
 			sidexOpenFolder();
+			return;
+		}
+		if (commandId === 'workbench.action.closeFolder') {
+			localStorage.removeItem('sidex_last_folder');
+			window.location.href = window.location.pathname + '?emptyWindow=true';
 			return;
 		}
 		try {

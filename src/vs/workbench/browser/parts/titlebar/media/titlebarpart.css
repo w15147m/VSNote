@@ -36,13 +36,13 @@
 
 /* Platform specific root element */
 .monaco-workbench.mac .part.titlebar>.titlebar-container {
-	line-height: 22px;
+	line-height: 35px;
 }
 
 .monaco-workbench.web .part.titlebar>.titlebar-container,
 .monaco-workbench.windows .part.titlebar>.titlebar-container,
 .monaco-workbench.linux .part.titlebar>.titlebar-container {
-	line-height: 22px;
+	line-height: 35px;
 	justify-content: left;
 }
 
@@ -298,8 +298,7 @@
 
 .monaco-workbench .part.titlebar>.titlebar-container>.titlebar-left>.window-appicon:not(.codicon) {
 	background-image: url('./vsnote_icon.png');
-	background-size: 55px;
-	/* scaled up drastically to bypass transparent padding in the image */
+	background-size: 22px;
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-color: transparent;

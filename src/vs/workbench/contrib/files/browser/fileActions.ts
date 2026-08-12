@@ -1157,7 +1157,7 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
 	const onSuccess = async (value: string): Promise<void> => {
 		try {
 			if (!isFolder && !value.endsWith('/') && !value.includes('.')) {
-				value = `${value}.excalidraw`;
+				value = `${value}.md`;
 			}
 			const resourceToCreate = resources.joinPath(folder.resource, value);
 			if (value.endsWith('/')) {
@@ -1183,7 +1183,7 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
 	const os = (await remoteAgentService.getEnvironment())?.os ?? OS;
 
 	await explorerService.setEditable(newStat, {
-		startingValue: isFolder ? undefined : '.excalidraw',
+		startingValue: isFolder ? undefined : '.md',
 		validationMessage: value => validateFileName(pathService, newStat, value, os),
 		onFinish: async (value, success) => {
 			folder.removeChild(newStat);

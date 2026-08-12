@@ -22,7 +22,7 @@ class AffineEditorContribution implements IWorkbenchContribution {
 		@IInstantiationService instantiationService: IInstantiationService
 	) {
 		editorResolverService.registerEditor(
-			'*.affine',
+			'*.md, *.affine',
 			{
 				id: AffineEditorInput.ID,
 				label: 'AFFiNE Note Editor',
@@ -31,7 +31,10 @@ class AffineEditorContribution implements IWorkbenchContribution {
 			},
 			{
 				singlePerResource: true,
-				canSupportResource: resource => extname(resource) === '.affine'
+				canSupportResource: resource => {
+					const ext = extname(resource).toLowerCase();
+					return ext === '.md' || ext === '.affine';
+				}
 			},
 			{
 				createEditorInput: ({ resource }) => {
